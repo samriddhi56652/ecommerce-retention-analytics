@@ -62,6 +62,7 @@ A blanket "drop stock codes that aren't 5 digits" rule would have deleted real p
 2. **A quarter of customers drive 70% of revenue.** Champions are 23.8% of customers and 69.6% of revenue; with Loyal customers, 44% of customers bring 84.5% of revenue.
 3. **711 "At Risk" customers are the win-back target** — they used to order ~5–6 times but have been silent for about a year (~8.4% of revenue).
 4. **Growth is flat and came from bigger orders, not more orders.** Comparing full December–November years: revenue +1.9%, orders –4.0%, revenue per order +6.1%. Sales peak every November (~£1.4M, about double a typical month), so year-over-year is the honest comparison — December 2010 was –45.6% month-over-month but only –2.6% year-over-year.
+5. **Bigger orders came from basket shape, not higher prices.** Checkout order value rose 6.8% (£475.95 → £508.14): revenue per unit +9.9%, units per order –2.8%. Prices on the price list did not rise — each product's median listed price fell 0.9% (weighted by units), with 28% of products cheaper and 9% dearer. Instead, customers ordered more products per order (+7.8% lines) in smaller quantities (–9.9% units per line). About half the products are cheaper in bulk, so smaller quantities meant fewer units at bulk-discount prices.
 
 ## Decisions checked against the data
 
@@ -102,6 +103,7 @@ gcloud auth application-default login
    python src/run_sql.py sql/01_monthly_kpis.sql
    python src/run_sql.py sql/02_cohort_retention.sql
    python src/run_sql.py sql/03_rfm_segments.sql
+   python src/run_sql.py sql/04_order_value_drivers.sql   # also 04b, 04c, 04d
    ```
    The `*b_*.sql` files print summaries of each table.
 
@@ -118,6 +120,10 @@ sql/00_check_clean.sql   SQL vs pandas cross-check
 sql/01_monthly_kpis.sql  monthly KPIs        (+ 01b view)
 sql/02_cohort_retention.sql  cohort retention (+ 02b summary)
 sql/03_rfm_segments.sql  RFM segmentation    (+ 03b summary)
+sql/04_order_value_drivers.sql  order value = price per unit x units per order, by year
+sql/04b_price_vs_mix.sql        like-for-like realised price change (same products)
+sql/04c_list_price_check.sql    median listed price change (robust to quantity tiers)
+sql/04d_volume_tiers.sql        are bulk quantities cheaper per unit?
 ```
 
 ## Next steps
